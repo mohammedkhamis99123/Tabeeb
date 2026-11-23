@@ -11,6 +11,8 @@ using Tabeeb.Application.Areas.Clinic.Commands.UpdateClinic;
 using Tabeeb.Application.Areas.Clinic.Queries.ClinicsDropDown;
 using Tabeeb.Application.Areas.Clinic.Queries.GetClinic;
 using Tabeeb.Application.Areas.Clinic.Queries.GetClinics;
+using Tabeeb.Application.Common;
+using Tabeeb.Application.Common.Services;
 using Tabeeb.Attributes;
 using Tabeeb.Domain.Enums;
 using Tabeeb.Extensions;
@@ -19,7 +21,7 @@ namespace Tabeeb.Areas.Clinic
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ClinicController(ISender sender) : ControllerBase
+    public class ClinicController(ISender sender,IPaymentGateway payment) : ControllerBase
     {
 
 
@@ -70,5 +72,26 @@ namespace Tabeeb.Areas.Clinic
         {
             return await sender.Send(command).ToGenericReponse();
         }
+
+        [HttpGet("testPayment")]
+        public async Task<IActionResult> testPayment(CancellationToken cancellation)
+        {
+            var gatewayRequest = new PaymentInitiationRequest
+            {
+                Reference = Guid.NewGuid(),
+                Amount = 100,
+                Currency = "SAR",
+                CustomerName = "mohamed aetf",
+                CustomerEmail = "mohammedkhamis99123@gmail.com",
+                CustomerPhone = "537254132"
+            };
+
+
+           var resulr=await payment.CreatePaymentAsync(gatewayRequest,cancellation);
+
+            return Ok(resulr);
+        }
+
+
     }
 }

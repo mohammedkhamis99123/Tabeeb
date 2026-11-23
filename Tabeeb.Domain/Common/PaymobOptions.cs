@@ -6,7 +6,7 @@ namespace Tabeeb.Domain.Common
 {
     public class PaymobOptions
     {
-        public string BaseUrl { get; set; } = "https://accept.paymob.com";
+        public string BaseUrl { get; set; } = "https://ksa.paymob.com";
 
         public string SecretKey { get; set; } = null!;
 

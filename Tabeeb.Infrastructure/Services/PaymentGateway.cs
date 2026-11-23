@@ -55,7 +55,7 @@ namespace Tabeeb.Infrastructure.Services
 
                 payment_methods = new[]
                 {
-            _options.IntegrationId
+            37938
         },
 
                 items = new[]
@@ -77,13 +77,13 @@ namespace Tabeeb.Infrastructure.Services
                     street = "NA",
                     building = "NA",
                     phone_number = request.CustomerPhone,
-                    city = "Cairo",
-                    country = "EG",
+                    city = "Riyadh",
+                    country = "SAU",
                     email = request.CustomerEmail,
                     floor = "NA",
-                    state = "Cairo"
+                    state = "Riyadh",
+                    currency="SAR"
                 },
-
                 special_reference = request.Reference.ToString(),
 
                 notification_url = _options.NotificationUrl,
@@ -138,9 +138,9 @@ namespace Tabeeb.Infrastructure.Services
 
             // 9. Build checkout URL
             var checkoutUrl =
-                $"https://eg.checkout.paymob.com/" +
-                $"?publicKey={Uri.EscapeDataString(_options.PublicKey)}" +
-                $"&clientSecret={Uri.EscapeDataString(paymobResponse.ClientSecret)}";
+     $"{_options.BaseUrl.TrimEnd('/')}/unifiedcheckout/" +
+     $"?publicKey={Uri.EscapeDataString(_options.PublicKey)}" +
+     $"&clientSecret={Uri.EscapeDataString(paymobResponse.ClientSecret)}";
 
             // 10. Return result to Application
             return new PaymentInitiationResult
