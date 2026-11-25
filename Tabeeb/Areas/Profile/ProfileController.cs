@@ -1,0 +1,27 @@
+﻿using MediatR;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using Tabeeb.Application.Areas.Profile.ClinicProfile.Queries.ClinicProfileQuery;
+using Tabeeb.Application.Areas.Profile.TabeebProfile.Queries;
+using Tabeeb.Extensions;
+
+namespace Tabeeb.Areas.Profile
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class ProfileController (ISender sender) : ControllerBase
+    {
+
+        [HttpGet("TabeebProfile")]
+        public async Task<IActionResult> TabeebProfile()
+        {
+            return await sender.Send(new GetTabeebProfileInfo()).ToGenericReponse();
+        }
+
+        [HttpGet("ClinicProfile/{id}")]
+        public async Task<IActionResult> ClinicProfile([FromRoute]ClinicProfileQuery clinicProfile)
+        {
+            return await sender.Send(clinicProfile).ToGenericReponse();
+        }
+    }
+}

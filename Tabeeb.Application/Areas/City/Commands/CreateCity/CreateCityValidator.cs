@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Tabeeb.Application.Common.Services;
+using Tabeeb.Domain.Common;
 using Tabeeb.Domain.Entities;
 using Tabeeb.Resources;
 
@@ -23,13 +24,18 @@ namespace Tabeeb.Application.Areas.City.Commands.CreateCity
             .NotEmpty()
             .WithMessage(localizer["Required"])
             .MaximumLength(200)
-            .WithMessage(localizer["MaxLength", 200]);
+            .WithMessage(localizer["MaxLength", 200])
+            .Matches(Patterns.ArabicOnlyPattern)
+            .WithMessage(localizer["ArabicOnly"])
+             ;
 
             RuleFor(a => a.EnName)
            .NotEmpty()
            .WithMessage(localizer["Required"])
            .MaximumLength(200)
-           .WithMessage(localizer["MaxLength", 200]);
+           .WithMessage(localizer["MaxLength", 200])
+           .Matches(Patterns.EnglishOnlyPattern)
+           .WithMessage(localizer["EnglishOnly"]); ;
 
             RuleFor(a => a.CountryId)
           .NotEmpty()

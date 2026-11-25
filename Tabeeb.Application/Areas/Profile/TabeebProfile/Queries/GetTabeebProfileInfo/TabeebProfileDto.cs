@@ -1,7 +1,8 @@
 ﻿using Tabeeb.Application.Areas.Clinic.Queries;
+using Tabeeb.Application.Areas.ClinicDoctor.Command;
 using Tabeeb.Application.Areas.SupscriptionPackage.Queries.GetSubscriptionPackages;
 
-namespace Tabeeb.Areas.Profile.TabeebProfile.Queries
+namespace Tabeeb.Application.Areas.Profile.TabeebProfile.Queries
 {
     public class TabeebProfileDto
     {
@@ -13,8 +14,10 @@ namespace Tabeeb.Areas.Profile.TabeebProfile.Queries
 
         public int ReservationsCount {  get; set; }
 
-        public List<ClinicDto> Clinics { get; set; }
+        public List<ClinicDtoWithEvaluation> Clinics { get; set; }
 
         public List<SubscriptionPackageDto> SubscriptionPackages { get; set; }
+
+        public List<ClinicDoctorDto> Doctors {  get; set; }
     }
 }

@@ -26,7 +26,7 @@ builder.Services.ConfigJWT(builder.Configuration);
 builder.Services.ConfigCors();
 //builder.Services.ConfigMapping();
 builder.Services.ConfigMediatR();
-builder.Services.ConfigDependencyInjection();
+builder.Services.ConfigDependencyInjection(builder.Configuration);
 builder.Services.AddRateLimitConfig();
 
 var fontPath = Path.Combine(builder.Environment.WebRootPath, "Fonts", "Cairo-Regular.ttf");
@@ -38,8 +38,7 @@ if (File.Exists(fontPath))
 
 MappingConfig.Run();
 
-builder.Services.Configure<PaymobOptions>(
-    builder.Configuration.GetSection("Paymob"));
+
 
 var app = builder.Build();
 

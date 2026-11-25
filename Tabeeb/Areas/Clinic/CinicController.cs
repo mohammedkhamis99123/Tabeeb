@@ -14,6 +14,7 @@ using Tabeeb.Application.Areas.Clinic.Queries.GetClinics;
 using Tabeeb.Application.Common;
 using Tabeeb.Application.Common.Services;
 using Tabeeb.Attributes;
+using Tabeeb.Domain.Common;
 using Tabeeb.Domain.Enums;
 using Tabeeb.Extensions;
 
@@ -73,23 +74,25 @@ namespace Tabeeb.Areas.Clinic
             return await sender.Send(command).ToGenericReponse();
         }
 
-        [HttpGet("testPayment")]
-        public async Task<IActionResult> testPayment(CancellationToken cancellation)
+        [HttpPost("initiate")]
+        public async Task<IActionResult> InitiatePayment()
         {
-            var gatewayRequest = new PaymentInitiationRequest
+            var dto = new SendPaymentRequestDto
             {
-                Reference = Guid.NewGuid(),
-                Amount = 100,
-                Currency = "SAR",
-                CustomerName = "mohamed aetf",
+                CustomerName = "Mohamed Atef",
                 CustomerEmail = "mohammedkhamis99123@gmail.com",
-                CustomerPhone = "537254132"
+                MobileCountryCode = "+966",
+                CustomerMobile = "537254132",
+                InvoiceValue = 1500,
+                DisplayCurrencyIso = "SAR",
+                NotificationOption = "LNK",
+                Language = "AR",
+                CustomerReference = "1500153690",
+               
             };
-
-
-           var resulr=await payment.CreatePaymentAsync(gatewayRequest,cancellation);
-
-            return Ok(resulr);
+            var paymentData = await payment.CreatePaymentLinkAsync(dto);
+            // احفظ payment.InvoiceId في جدول المدفوعات/الحجز بحالة Pending
+            return Ok(new { paymentUrl = paymentData.InvoiceURL, invoiceId = paymentData.InvoiceId });
         }
 
 

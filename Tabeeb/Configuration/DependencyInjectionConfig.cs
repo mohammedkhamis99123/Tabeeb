@@ -1,4 +1,5 @@
 ﻿using Tabeeb.Application.Common.Services;
+using Tabeeb.Domain.Common;
 using Tabeeb.Infrastructure.DbContexts;
 using Tabeeb.Infrastructure.Services;
 
@@ -6,8 +7,10 @@ namespace Tabeeb.Configuration
 {
     public static  class DependencyInjectionConfig
     {
-        public static void ConfigDependencyInjection(this IServiceCollection services)
+        public static void ConfigDependencyInjection(this IServiceCollection services,IConfiguration configuration)
         {
+            services.Configure<MyFattorahOptions>(
+                       configuration.GetSection("MyFatoorah"));
             services.AddScoped<IAppDbContext, AppDbContext>();
             services.AddScoped<IJWTService, JWTService>();
             services.AddScoped<ICurrentUserService, CurrentUserService>();

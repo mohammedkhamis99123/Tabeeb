@@ -13,6 +13,9 @@ namespace Tabeeb.Application.Areas.ClinicDoctor.Command
 
         public string EnName { get; set; } = null!;
 
+        public string ClinicArName {  get; set; } = null!;
+
+        public string ClinicEnName {  get; set; } = null!;
         public byte SpecializationId { get; set; }
 
         public string SpecializationArName {  get; set; } = null!;
