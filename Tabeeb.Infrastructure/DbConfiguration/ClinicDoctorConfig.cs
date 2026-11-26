@@ -27,6 +27,13 @@ namespace Tabeeb.Infrastructure.DbConfiguration
                   .HasForeignKey(a => a.ClinicId)
                   .HasConstraintName("FK_DoctorClinic_Clinic")
                   .OnDelete(DeleteBehavior.NoAction);
+
+
+                opt.HasOne(a => a.Offer)
+                  .WithOne(a => a.doctorClinic)
+                  .HasForeignKey<DoctorClinic>(a => a.OfferId)
+                  .HasConstraintName("FK_DoctorClinic_Offer")
+                  .OnDelete(DeleteBehavior.NoAction);
             });
 
         }

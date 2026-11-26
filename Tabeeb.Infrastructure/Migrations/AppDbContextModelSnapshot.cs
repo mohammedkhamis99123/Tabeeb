@@ -1945,7 +1945,7 @@ namespace Tabeeb.Infrastructure.Migrations
                         .WithOne("doctorClinic")
                         .HasForeignKey("Tabeeb.Domain.Entities.DoctorClinic", "OfferId")
                         .OnDelete(DeleteBehavior.NoAction)
-                        .HasConstraintName("FK_Offer_Doctor");
+                        .HasConstraintName("FK_DoctorClinic_Offer");
 
                     b.Navigation("Clinic");
 

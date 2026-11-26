@@ -77,6 +77,10 @@ namespace Tabeeb.Infrastructure.Services
                 claims.Add(new Claim("ClinicId", user.Employee.ClinicId.ToString()));
             }
 
+            if (roles.Contains("Admin"))
+            {
+                claims.Add(new Claim("ClinicId", user.ClinicId.ToString()));
+            }
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_settings.SecretKey));
             var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 

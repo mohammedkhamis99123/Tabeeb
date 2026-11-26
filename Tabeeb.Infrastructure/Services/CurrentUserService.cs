@@ -85,6 +85,10 @@ namespace Tabeeb.Infrastructure.Services
                 return false;
 
 
+
+            if (userRoles.Contains("SuperAdmin"))
+                return true;
+
             var permissionBytes = permissions.Select(p => (byte)p).ToList();
 
            

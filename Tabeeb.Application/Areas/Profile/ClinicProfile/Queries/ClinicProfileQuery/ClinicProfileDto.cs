@@ -1,4 +1,5 @@
-﻿using Tabeeb.Application.Areas.Clinic.Queries;
+﻿using Microsoft.Data.SqlClient.DataClassification;
+using Tabeeb.Application.Areas.Clinic.Queries;
 using Tabeeb.Application.Areas.ClinicDoctor.Command;
 using Tabeeb.Application.Areas.Offer.Queries.GetOffers;
 using Tabeeb.Domain.Entities;
@@ -7,8 +8,16 @@ namespace Tabeeb.Application.Areas.Profile.ClinicProfile.Queries.ClinicProfileQu
 {
     public class ClinicProfileDto :ClinicDto
     {
-        public List<ClinicDoctorDto> Doctors { get; set; }
+        public List<ClinicDoctorDto>? Doctors { get; set; }
 
-        public List<OfferDto> Offers {  get; set; }
+        public List<OfferDto>? Offers {  get; set; }
+
+        public int DoctorCount { get; set; }
+
+        public  int PatientsCount { get; set; }
+
+        public double Evaluation { get; set; }
+
+        public int ReviewsCount { get; set; }
     }
 }

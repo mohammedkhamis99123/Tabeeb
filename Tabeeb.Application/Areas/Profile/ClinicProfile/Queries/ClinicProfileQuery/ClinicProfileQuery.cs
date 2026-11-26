@@ -34,9 +34,12 @@ namespace Tabeeb.Application.Areas.Profile.ClinicProfile.Queries.ClinicProfileQu
                                       .Include(a => a.Doctors)
                                      .Include(A=>A.City)
                                        .ThenInclude(a=>a.Country)
-                                     .Include(A=>A.Offers)
-                                       .ThenInclude(A=>A.doctorClinic)
-                                       .ThenInclude(a=>a.Doctor)
+                                         .Include(a=>a.Doctors)
+                                       .ThenInclude(A=>A.Offer)
+                                      .Include(a=>a.Customers)
+                                      .Include(A=>A.Reservations)
+                                        .ThenInclude(a=>a.Evaluation)
+                                        
                                        .AsSplitQuery()
                                        .AsNoTracking()
                                      
@@ -67,6 +70,11 @@ namespace Tabeeb.Application.Areas.Profile.ClinicProfile.Queries.ClinicProfileQu
                 CountryArName = data.City.Country.ArName,
                 CountryEnName = data.City.Country.EnName,
                 Langitude = data.Langitude,
+                OwnerEmail=data.OwnerEmail,
+                DoctorCount=data.Doctors.Count,
+                PatientsCount=data.Customers.Count,
+                ReviewsCount=data.Reservations.Select(a=>a.Evaluation).Count(),
+                Evaluation=data.Reservations.Select(a=>a.Evaluation).Any() ? data.Reservations.Select(a => a.Evaluation).Select(a=>a.Rate).Average() :0,
                 Latitude = data.Latitude,
                 Doctors=data.Doctors.Select(a=>new ClinicDoctor.Command.ClinicDoctorDto
                 {
@@ -87,16 +95,21 @@ namespace Tabeeb.Application.Areas.Profile.ClinicProfile.Queries.ClinicProfileQu
                     }).ToList()
 
                 }).ToList(),
-                Offers=data.Offers.Select(a=>new Offer.Queries.GetOffers.OfferDto
-                {
-                    DoctorArName=a.doctorClinic.Doctor.ArName,
-                    DoctorEnName= a.doctorClinic.Doctor.EnName,
-                    Percentage=a.Percentage,
-                    IsActive=a.IsActive,
-                    EndAt=a.EndAt,
-                    StartAt=a.StartAt,
-                    Id=a.Id,
-                }).ToList()
+                Offers = data.Doctors
+                    .Where(x => x.Offer != null)
+                    .Select(x => x.Offer)
+                    .Where(x => x != null)
+                    .Select(a => new Offer.Queries.GetOffers.OfferDto
+                    {
+                        DoctorArName = a.doctorClinic.Doctor.ArName,
+                        DoctorEnName = a.doctorClinic.Doctor.EnName,
+                        Percentage = a.Percentage,
+                        IsActive = a.IsActive,
+                        EndAt = a.EndAt,
+                        StartAt = a.StartAt,
+                        Id = a.Id
+                    })
+                    .ToList()
 
             };
 

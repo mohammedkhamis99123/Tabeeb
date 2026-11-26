@@ -68,7 +68,6 @@ namespace Tabeeb.Domain.Entities
 
         public virtual ICollection<Subscriptions> Subscriptions { get; set; } = new List<Subscriptions>();
 
-        public virtual ICollection<Offer> Offers { get; set; } = new List<Offer>();
 
         public virtual ICollection<DoctorClinic> Doctors { get; set; } = new List<DoctorClinic>();
 

@@ -1,5 +1,4 @@
-﻿using AutoMapper.QueryableExtensions;
-using Mapster;
+﻿using Mapster;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using System;

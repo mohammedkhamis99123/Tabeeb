@@ -65,6 +65,7 @@ namespace Tabeeb.Application.Areas.Auth.Commands.LoginCommand
                   var res = await BuildLoginResultDto(user, roles, null, cancellationToken);
                   res.RedirectToChooseClinic = true;
                   var clinics = user.Doctor.DoctorClinic
+                                   
                                    .Select(a => a.Clinic)
                                     .Select(A => new ClinicDto
                                     {

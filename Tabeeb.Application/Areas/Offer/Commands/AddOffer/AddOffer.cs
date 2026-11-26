@@ -42,6 +42,8 @@ namespace Tabeeb.Application.Areas.Offer.Commands.AddOffer
 
             await appDbContext.Offers.AddAsync(data);
 
+            await appDbContext.SaveChangesAsync(cancellationToken);
+
             var doctorClinic = appDbContext.doctorClinics
                 .Where(a => a.DoctorId == request.DoctorId && a.ClinicId == currentUserService.ClinicId).FirstOrDefault();
 

@@ -150,7 +150,7 @@ namespace Tabeeb.Infrastructure.DbConfiguration
                 var doctor2 = new Doctor { UserId = doc2User.Id, ArName = "د. ياسر فرج", EnName = "DR. Yasser Farag", SpecializationId = 1, IsActive = true, IdentityNumber = "111111111" };
 
                 await context.Doctors.AddRangeAsync(doctor1, doctor2);
-    context.SaveChanges();
+                 context.SaveChanges();
 
                 var doctor1Id = doctor1.Id;
                 var doctor2Id = doctor2.Id;
@@ -168,7 +168,7 @@ namespace Tabeeb.Infrastructure.DbConfiguration
         };
 
                 await context.Set<DoctorClinic>().AddRangeAsync(doctorClinics);
-    context.SaveChanges();
+                context.SaveChanges();
 
                 context.ChangeTracker.Clear();
 
