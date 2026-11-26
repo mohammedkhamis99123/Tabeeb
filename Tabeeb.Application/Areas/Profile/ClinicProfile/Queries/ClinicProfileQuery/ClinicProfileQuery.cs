@@ -39,10 +39,8 @@ namespace Tabeeb.Application.Areas.Profile.ClinicProfile.Queries.ClinicProfileQu
                                       .Include(a=>a.Customers)
                                       .Include(A=>A.Reservations)
                                         .ThenInclude(a=>a.Evaluation)
-                                        
                                        .AsSplitQuery()
-                                       .AsNoTracking()
-                                     
+                                       .AsNoTracking()                                   
                     .FirstOrDefaultAsync(a => a.Id == request.Id);
 
             if (data is null)

@@ -11,6 +11,8 @@ namespace Tabeeb.Configuration
         {
             services.Configure<MyFattorahOptions>(
                        configuration.GetSection("MyFatoorah"));
+            services.Configure<FrontendSettings>(
+                       configuration.GetSection("FrontendSettings"));
             services.AddScoped<IAppDbContext, AppDbContext>();
             services.AddScoped<IJWTService, JWTService>();
             services.AddScoped<ICurrentUserService, CurrentUserService>();
