@@ -94,7 +94,7 @@ namespace Tabeeb.Application.Areas.Reservation.Commands
             if (Customer is null)
                 throw new ItemNotFoundException(localizer["NotFound"]);
 
-            var Amount = DoctorClinic.SessionPrice - (DoctorClinic.SessionPrice * offerPercent) / 100;
+            var Amount = DoctorClinic.SessionPrice - (DoctorClinic.SessionPrice * (offerPercent*100)) / 100;
 
 
 
