@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
+using Tabeeb.Application.Areas.Auth.Commands.ForgetPasswordCommand;
 using Tabeeb.Application.Areas.Auth.Commands.LoginCommand;
 using Tabeeb.Application.Areas.Auth.Commands.RefreshTokenCommand;
 using Tabeeb.Application.Areas.Auth.Commands.SelectClinicCommand;
@@ -36,6 +37,15 @@ namespace Tabeeb.Areas.Auth
         {
             return await Sender.Send(command).ToGenericReponse();
         }
+
+        [HttpPost("ForgetPassword")]
+        [AllowAnonymous]
+        public async Task<IActionResult> ForgotPassword(ForgotPasswordCommand command)
+
+        {
+            return await Sender.Send(command).ToGenericReponse();
+        }
+        
 
 
         [HttpPost("SelectClinic")]

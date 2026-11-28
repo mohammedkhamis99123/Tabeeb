@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using Tabeeb.Application.Common.Exceptions;
+using Tabeeb.Application.Common.Services;
 using Tabeeb.Domain.Common;
 using Tabeeb.Domain.Entities;
 using Tabeeb.Resources;
@@ -26,7 +27,8 @@ namespace Tabeeb.Application.Areas.Auth.Commands.ForgetPasswordCommand
         public class ForgotPasswordCommandHandler(
             UserManager<AppUser> userManager,
             IStringLocalizer<SharedResource> localizer,
-            IOptions<FrontendSettings> options)
+            IOptions<FrontendSettings> options,
+            IEmailSender emailSender)
             : IRequestHandler<ForgotPasswordCommand>
         {
             public async Task Handle(ForgotPasswordCommand request, CancellationToken cancellationToken)
@@ -50,7 +52,7 @@ namespace Tabeeb.Application.Areas.Auth.Commands.ForgetPasswordCommand
                 token);
 
             // TODO: ابعت الـ token (أو رابط إعادة التعيين) للمستخدم عبر IEmailService
-            // await emailService.SendResetPasswordAsync(user.Email!, encodedToken, cancellationToken);
+            await emailSender.SendResetPasswordEmail(user.Email!, resetLink,null);
         }
 
         private static string BuildResetPasswordLink(
@@ -71,6 +73,6 @@ namespace Tabeeb.Application.Areas.Auth.Commands.ForgetPasswordCommand
 
             return QueryHelpers.AddQueryString(targetUrl, queryParams);
         }
-    }
+    
     }
 }
