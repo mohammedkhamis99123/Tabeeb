@@ -993,9 +993,6 @@ namespace Tabeeb.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int?>("ClinicId")
-                        .HasColumnType("int");
-
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("datetime2");
 
@@ -1007,9 +1004,6 @@ namespace Tabeeb.Infrastructure.Migrations
 
                     b.Property<string>("DeletedBy")
                         .HasColumnType("nvarchar(450)");
-
-                    b.Property<int?>("DoctorId")
-                        .HasColumnType("int");
 
                     b.Property<DateTime>("EndAt")
                         .HasColumnType("datetime2");
@@ -1031,13 +1025,9 @@ namespace Tabeeb.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ClinicId");
-
                     b.HasIndex("CreatedBy");
 
                     b.HasIndex("DeletedBy");
-
-                    b.HasIndex("DoctorId");
 
                     b.HasIndex("UpdatedBy");
 
@@ -1312,8 +1302,22 @@ namespace Tabeeb.Infrastructure.Migrations
                     b.Property<string>("CreatedBy")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<int>("CustomerAge")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CustomerFullName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("CustomerGender")
+                        .HasColumnType("int");
+
                     b.Property<long>("CustomerId")
                         .HasColumnType("bigint");
+
+                    b.Property<string>("CustomerPhone")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2");
@@ -1327,12 +1331,22 @@ namespace Tabeeb.Infrastructure.Migrations
                     b.Property<int>("DoctorID")
                         .HasColumnType("int");
 
+                    b.Property<TimeOnly>("EndAt")
+                        .HasColumnType("time");
+
+                    b.Property<string>("Notes")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int?>("OfferId")
                         .HasColumnType("int");
 
                     b.Property<string>("PaymentIntentId")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<TimeOnly>("StartAt")
+                        .HasColumnType("time");
 
                     b.Property<byte>("Status")
                         .HasColumnType("tinyint");
@@ -2126,10 +2140,6 @@ namespace Tabeeb.Infrastructure.Migrations
 
             modelBuilder.Entity("Tabeeb.Domain.Entities.Offer", b =>
                 {
-                    b.HasOne("Tabeeb.Domain.Entities.Clinic", null)
-                        .WithMany("Offers")
-                        .HasForeignKey("ClinicId");
-
                     b.HasOne("Tabeeb.Domain.Entities.AppUser", "Creator")
                         .WithMany("OfferCreatedBy")
                         .HasForeignKey("CreatedBy")
@@ -2141,10 +2151,6 @@ namespace Tabeeb.Infrastructure.Migrations
                         .HasForeignKey("DeletedBy")
                         .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("FK_Offer_Delete");
-
-                    b.HasOne("Tabeeb.Domain.Entities.Doctor", null)
-                        .WithMany("Offers")
-                        .HasForeignKey("DoctorId");
 
                     b.HasOne("Tabeeb.Domain.Entities.AppUser", "Updater")
                         .WithMany("OfferUpdatedBy")
@@ -2655,8 +2661,6 @@ namespace Tabeeb.Infrastructure.Migrations
 
                     b.Navigation("Invoices");
 
-                    b.Navigation("Offers");
-
                     b.Navigation("PaymentTransactions");
 
                     b.Navigation("Reservations");
@@ -2691,8 +2695,6 @@ namespace Tabeeb.Infrastructure.Migrations
                     b.Navigation("DoctorWorkTimes");
 
                     b.Navigation("Employees");
-
-                    b.Navigation("Offers");
 
                     b.Navigation("Reservations");
                 });

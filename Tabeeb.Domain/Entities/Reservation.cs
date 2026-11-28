@@ -14,6 +14,10 @@ namespace Tabeeb.Domain.Entities
 
         //public int ClinicId {  get; set; }
 
+        public TimeOnly StartAt { get; set; }
+
+        public TimeOnly EndAt { get; set; }
+
         public long CustomerId {  get; set; }
 
         public Customer Customer { get; set; }
@@ -27,7 +31,16 @@ namespace Tabeeb.Domain.Entities
 
         public Doctor Doctor { get; set; } = new();
 
+        public string CustomerFullName {  get; set; }
 
+        public string CustomerPhone { get; set; }
+
+        public int CustomerGender {  get; set; }
+
+        
+        public int CustomerAge {  get; set; }
+
+        public string Notes {  get; set; }
         public int ClinicId { get; set; }
 
         public string PaymentIntentId { get; set; }

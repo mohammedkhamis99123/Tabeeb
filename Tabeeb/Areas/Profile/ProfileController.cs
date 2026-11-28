@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Tabeeb.Application.Areas.Profile.ClinicProfile.Queries.ClinicProfileQuery;
 using Tabeeb.Application.Areas.Profile.TabeebProfile.Queries;
+using Tabeeb.Application.Areas.Reservation.Commands;
+using Tabeeb.Application.Areas.Reservation.Queries.GetAvailableTimes;
 using Tabeeb.Extensions;
 
 namespace Tabeeb.Areas.Profile
@@ -23,5 +25,18 @@ namespace Tabeeb.Areas.Profile
         {
             return await sender.Send(clinicProfile).ToGenericReponse();
         }
+
+        [HttpPost("GetAvailableTimes")]
+        public async Task<IActionResult> GetAvailableTimesQuery( GetAvailableTimesQuery query)
+        {
+            return await sender.Send(query).ToGenericReponse();
+        }
+
+        [HttpPost("CreateReservation")]
+        public async Task<IActionResult> CreateReservation(CreateReservationCommand command)
+        {
+            return await sender.Send(command).ToGenericReponse();
+        }
+
     }
 }
