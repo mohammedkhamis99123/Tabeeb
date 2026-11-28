@@ -36,7 +36,8 @@ namespace Tabeeb.Application.Areas.Profile.TabeebProfile.Queries
                     SnapshatUser = c.SnapshatUser,
                     ArDescription=c.ArDescription,
                     EnDescription=c.EnDescription,
-                    DoctorsCount=c.Doctors.Count
+                    DoctorsCount=c.Doctors.Count,
+                    Id=c.Id
 
 
 
