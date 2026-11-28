@@ -54,7 +54,7 @@ namespace Tabeeb.Infrastructure.DbContexts
             && a.ClinicId==currentUserService.ClinicId) ;
             builder.Entity<PatientVital>().HasQueryFilter(a => a.DeletedAt == null);
             builder.Entity<Doctor>().HasQueryFilter(a => a.DeletedAt == null/*l && a.DoctorClinic.Any(a=>a.ClinicId==currentUserService.ClinicId)*/);
-            builder.Entity<Customer>().HasQueryFilter(a => a.DeletedAt == null && a.ClinicCustomer.Any(a => a.ClinicId == currentUserService.ClinicId));
+            builder.Entity<Customer>().HasQueryFilter(a => a.DeletedAt == null);
             builder.Entity<Employee>().HasQueryFilter(a => a.DeletedAt == null && a.ClinicId==currentUserService.ClinicId);
             builder.Entity<City>().HasQueryFilter(a => a.DeletedAt == null);
             builder.Entity<Country>().HasQueryFilter(a => a.DeletedAt == null);

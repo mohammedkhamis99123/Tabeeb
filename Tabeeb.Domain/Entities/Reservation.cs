@@ -29,7 +29,7 @@ namespace Tabeeb.Domain.Entities
 
         public int DoctorID {  get; set; }
 
-        public Doctor Doctor { get; set; } = new();
+        public Doctor Doctor { get; set; }
 
         public string CustomerFullName {  get; set; }
 
@@ -40,10 +40,10 @@ namespace Tabeeb.Domain.Entities
         
         public int CustomerAge {  get; set; }
 
-        public string Notes {  get; set; }
+        public string? Notes {  get; set; }
         public int ClinicId { get; set; }
 
-        public string PaymentIntentId { get; set; }
+        public string ?PaymentIntentId { get; set; }
         public Clinic Clinics { get; set; } 
 
         public Prescription Prescription { get; set; }

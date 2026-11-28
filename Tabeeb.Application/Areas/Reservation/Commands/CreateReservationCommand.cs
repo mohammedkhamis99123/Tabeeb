@@ -18,14 +18,15 @@ namespace Tabeeb.Application.Areas.Reservation.Commands
 
     public class CreateReservationCommand : IRequest<SendPaymentData>
     {
-        public PaymentPurpose Purpose { get; set; }
+      //public PaymentPurpose Purpose { get; set; }
 
         public DateTime Date { get; set; }
 
         public TimeOnly StartAt {  get; set; }
 
-        public long CustomerId { get; set; }
+        //public long CustomerId { get; set; }
 
+       
 
         public int ClinicId {  get; set; }
 
@@ -38,7 +39,7 @@ namespace Tabeeb.Application.Areas.Reservation.Commands
 
 
         public string Notes { get; set; }
-        public int DoctorID { get; set; }
+        public int doctorId { get; set; }
 
 
 
@@ -70,11 +71,12 @@ namespace Tabeeb.Application.Areas.Reservation.Commands
             CancellationToken cancellationToken)
         {
 
+            var customerId = currentUserService.CustomerId;
 
             var DoctorClinic = await _context.doctorClinics
                 .Include(a => a.Offer)
-                .Where(a => a.DoctorId == request.DoctorID
-                && a.ClinicId == currentUserService.ClinicId)
+                .Where(a => a.DoctorId == request.doctorId
+                && a.ClinicId == request.ClinicId)
                 .FirstOrDefaultAsync();
 
 
@@ -87,7 +89,7 @@ namespace Tabeeb.Application.Areas.Reservation.Commands
                : 0;
 
 
-            var Customer = _context.Customers.Where(a => a.Id == request.CustomerId).FirstOrDefault();
+            var Customer = _context.Customers.Where(a => a.Id == customerId).FirstOrDefault();
 
             if (Customer is null)
                 throw new ItemNotFoundException(localizer["NotFound"]);
@@ -98,10 +100,10 @@ namespace Tabeeb.Application.Areas.Reservation.Commands
 
             var reservation = new Domain.Entities.Reservation
             {
-                ClinicId = currentUserService.ClinicId.Value,
-                CustomerId = request.CustomerId,
-                DoctorID = request.DoctorID,
-                OfferId = offerPercent > 0 ? null : DoctorClinic.OfferId,
+                ClinicId = request.ClinicId,
+                CustomerId = customerId.Value,
+                DoctorID = request.doctorId,
+                OfferId = offerPercent <= 0 ? null : DoctorClinic.OfferId,
                 Status = ReservationStatus.PendingPayment,
                 TotalBeforeDiscount = DoctorClinic.SessionPrice,
                 TotalAfterDiscount = Amount,
@@ -110,7 +112,10 @@ namespace Tabeeb.Application.Areas.Reservation.Commands
                 CustomerFullName=request.CustomerName,
                 CustomerGender=request.CustomerGender,
                 CustomerPhone=request.CustomerPhone,
-                Notes=request.Notes
+                Notes=request.Notes,
+                Date=request.Date,
+                StartAt=request.StartAt,
+                EndAt=request.StartAt.AddMinutes(DoctorClinic.SessionDuration)
 
                 
 
@@ -128,11 +133,11 @@ namespace Tabeeb.Application.Areas.Reservation.Commands
             var payment = new PaymentTransaction
             {
                 Reference = Guid.NewGuid(),
-                Purpose = request.Purpose,
+                Purpose = PaymentPurpose.PatientReservation,
                 Status = PaymentStatus.Pending,
                 Amount = Amount,
                 Currency = "SAR",
-                ClinicId = currentUserService.ClinicId.Value,
+                ClinicId = request.ClinicId,
                 ReservationId = reservation.Id,
                 SubscriptionId = null,
                 Provider = "MyFatoorah"

@@ -10,6 +10,7 @@ namespace Tabeeb.Domain.Enums
       canceled,
       Completed,
       Expired,
-      PendingPayment
+      PendingPayment,
+      PaymentFailed
     }
 }

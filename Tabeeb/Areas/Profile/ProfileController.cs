@@ -5,13 +5,15 @@ using Tabeeb.Application.Areas.Profile.ClinicProfile.Queries.ClinicProfileQuery;
 using Tabeeb.Application.Areas.Profile.TabeebProfile.Queries;
 using Tabeeb.Application.Areas.Reservation.Commands;
 using Tabeeb.Application.Areas.Reservation.Queries.GetAvailableTimes;
+using Tabeeb.Application.Common.Services;
+using Tabeeb.Domain.Common;
 using Tabeeb.Extensions;
 
 namespace Tabeeb.Areas.Profile
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class ProfileController (ISender sender) : ControllerBase
+    public class ProfileController (ISender sender,IPaymentGateway paymentGateway) : ControllerBase
     {
 
         [HttpGet("TabeebProfile")]
@@ -38,5 +40,11 @@ namespace Tabeeb.Areas.Profile
             return await sender.Send(command).ToGenericReponse();
         }
 
+
+        [HttpGet("VerifyPayment/{paymentId}")]
+        public async Task<PaymentStatusData> VerifyPayment([FromRoute]string paymentId)
+        {
+            return await paymentGateway.GetPaymentStatusAsync(paymentId);
+        }
     }
 }

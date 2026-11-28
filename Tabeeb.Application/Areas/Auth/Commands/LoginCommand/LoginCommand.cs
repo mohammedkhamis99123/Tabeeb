@@ -36,6 +36,7 @@ namespace Tabeeb.Application.Areas.Auth.Commands.LoginCommand
                     .ThenInclude(d => d!.DoctorClinic)
                        .ThenInclude(a=>a.Clinic)
                 .Include(a => a.Employee)
+                .Include(a=>a.Customer)
                 .Where(a => (a.Doctor == null || a.Doctor.DeletedAt == null) &&
                             (a.Employee == null || a.Employee.DeletedAt == null))
                 .AsNoTracking()

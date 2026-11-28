@@ -65,7 +65,10 @@ namespace Tabeeb.Application.Areas.Reservation.Queries.GetAvailableTimes
                 .Where(a => a.DoctorID == request.DoctorId
                          && a.ClinicId == request.ClinicId
                          && a.Date >= dayStart
-                         && a.Date < dayEnd)
+                         && a.Date < dayEnd
+                         && a.Status!=Domain.Enums.ReservationStatus.canceled
+                         && a.Status!=Domain.Enums.ReservationStatus.Expired
+                         && a.Status!=Domain.Enums.ReservationStatus.PaymentFailed)
                 .Select(a => new { a.StartAt, a.EndAt })
                 .ToListAsync(cancellationToken);
 
