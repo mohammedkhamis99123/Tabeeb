@@ -1,4 +1,6 @@
-﻿namespace Tabeeb.Application.Areas.Reservation.Commands.CheckPaymentStatus
+﻿using Tabeeb.Domain.Enums;
+
+namespace Tabeeb.Application.Areas.Reservation.Commands.CheckPaymentStatus
 {
     public class ReservationDto
     {
@@ -28,6 +30,7 @@
 
         public decimal PaidAmount {  get; set; }
 
+        public ReservationStatus Status { get; set; }
         public DateOnly Date {  get; set; }
 
         public TimeOnly Time { get; set; }

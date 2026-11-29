@@ -86,6 +86,7 @@ namespace Tabeeb.Application.Areas.Profile.ClinicProfile.Queries.ClinicProfileQu
                     SessionDuration=a.SessionDuration,
                     SessionPrice=a.SessionPrice,
                     DoctorId=a.DoctorId,
+                    OfferPercent=(a.Offer!=null && a.Offer.StartAt <=DateTime.Now && a.Offer.EndAt >=DateTime.Now) ?a.Offer.Percentage*100  :null,
                     worktimeDtos = a.Doctor.DoctorWorkTimes.Where(wt => wt.ClinicId == a.ClinicId).Select(a => new ClinicDoctor.Command.ClinicDoctorWorktimeDto
                     {
                         DayOfWeek = a.DayOfWeek,

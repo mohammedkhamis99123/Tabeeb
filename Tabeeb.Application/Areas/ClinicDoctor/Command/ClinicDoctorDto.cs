@@ -32,6 +32,9 @@ namespace Tabeeb.Application.Areas.ClinicDoctor.Command
 
         public decimal SessionPrice { get; set; }
 
+        public decimal? OfferPercent {  get; set; }
+
+
         public List<ClinicDoctorWorktimeDto> worktimeDtos { get; set; }
 
         public bool IsActive {  get; set; }

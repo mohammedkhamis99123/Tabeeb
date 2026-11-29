@@ -82,6 +82,9 @@ namespace Tabeeb.Application.Areas.Reservation.Queries.GetAvailableTimes
                 })
                 .ToList();
 
+
+           
+
             return availableTimes;
         }
     }

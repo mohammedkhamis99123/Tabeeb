@@ -6,6 +6,7 @@ using Tabeeb.Application.Areas.Profile.TabeebProfile.Queries;
 using Tabeeb.Application.Areas.Reservation.Commands;
 using Tabeeb.Application.Areas.Reservation.Commands.CheckPaymentStatus;
 using Tabeeb.Application.Areas.Reservation.Queries.GetAvailableTimes;
+using Tabeeb.Application.Areas.Reservation.Queries.GetOffersByDate;
 using Tabeeb.Application.Common.Services;
 using Tabeeb.Domain.Common;
 using Tabeeb.Extensions;
@@ -46,6 +47,12 @@ namespace Tabeeb.Areas.Profile
         public async Task<IActionResult> VerifyPayment([FromRoute] CheckPaymentStatusCommand command)
         {
             return await sender.Send(command).ToGenericReponse();
+        }
+
+        [HttpPost("GetOffersByDate")]
+        public async Task<IActionResult> GetOffersByDate(GetOffersByDateQuery query)
+        {
+            return await sender.Send(query).ToGenericReponse();
         }
     }
 }
