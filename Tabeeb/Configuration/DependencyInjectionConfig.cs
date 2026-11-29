@@ -13,12 +13,14 @@ namespace Tabeeb.Configuration
                        configuration.GetSection("MyFatoorah"));
             services.Configure<FrontendSettings>(
                        configuration.GetSection("FrontendSettings"));
+
             services.AddScoped<IAppDbContext, AppDbContext>();
             services.AddScoped<IJWTService, JWTService>();
             services.AddScoped<ICurrentUserService, CurrentUserService>();
             services.AddScoped<IFileService, FileService>();
             services.AddScoped<IEmailSender, EmailSender>();
             services.AddScoped<IInvoiceGenerator, InvoiceGenerator>();
+            services.AddScoped<IPatientInvoiceGenerator, PatientInvoiceGenerator>();
             services.AddScoped<IQrCodeGernerator, QrCodeGenerator>();
             services.AddHttpClient<IPaymentGateway, PaymentGateway>();
             services.AddHttpContextAccessor();

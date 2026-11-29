@@ -70,9 +70,9 @@ namespace Tabeeb.Application.Areas.Profile.ClinicProfile.Queries.ClinicProfileQu
                 Langitude = data.Langitude,
                 OwnerEmail=data.OwnerEmail,
                 DoctorCount=data.Doctors.Count,
-                PatientsCount=data.Customers.Count,
-                ReviewsCount=data.Reservations.Select(a=>a.Evaluation).Count(),
-                Evaluation=data.Reservations.Select(a=>a.Evaluation).Any() ? data.Reservations.Select(a => a.Evaluation).Select(a=>a.Rate).Average() :0,
+                ReservationsCount=data.Reservations.Count(a=>a.Status==Domain.Enums.ReservationStatus.Confirmed),
+                ReviewsCount=data.Reservations.Select(a=>a.Evaluation).Count(a=>a!=null),
+                Evaluation=data.Reservations.Select(a=>a.Evaluation).Any(a=>a!=null) ? data.Reservations.Select(a => a.Evaluation).Select(a=>a.Rate).Average() :0,
                 Latitude = data.Latitude,
                 Doctors=data.Doctors.Select(a=>new ClinicDoctor.Command.ClinicDoctorDto
                 {

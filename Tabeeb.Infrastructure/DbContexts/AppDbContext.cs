@@ -49,9 +49,8 @@ namespace Tabeeb.Infrastructure.DbContexts
         }
         private void RuntQueryFilters(ModelBuilder builder)
         {
-            builder.Entity<Reservation>().HasQueryFilter(a => a.DeletedAt == null 
-            &&a.DoctorID==currentUserService.DoctorId 
-            && a.ClinicId==currentUserService.ClinicId) ;
+            builder.Entity<Reservation>().HasQueryFilter(a => a.DeletedAt == null); 
+             ;
             builder.Entity<PatientVital>().HasQueryFilter(a => a.DeletedAt == null);
             builder.Entity<Doctor>().HasQueryFilter(a => a.DeletedAt == null/*l && a.DoctorClinic.Any(a=>a.ClinicId==currentUserService.ClinicId)*/);
             builder.Entity<Customer>().HasQueryFilter(a => a.DeletedAt == null);

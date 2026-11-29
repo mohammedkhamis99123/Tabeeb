@@ -1,0 +1,35 @@
+﻿namespace Tabeeb.Application.Areas.Reservation.Commands.CheckPaymentStatus
+{
+    public class ReservationDto
+    {
+        public long ReservationId {  get; set; }
+
+
+        public TransactionType Type { get; set; }
+
+        public string CustomerName {  get; set; }
+
+        public int CustomerAge {  get; set; }
+
+        public string CustomerPhone {  get; set; }
+
+        public string DoctorName {  get; set; }
+
+        public string ClinicName {  get; set; }
+
+        public string CreatorName {  get; set; }
+
+        public decimal Amount {  get; set; }
+
+        public decimal DicountAmount {  get; set; }
+
+
+        public decimal RemainAmount {  get; set; }
+
+        public decimal PaidAmount {  get; set; }
+
+        public DateOnly Date {  get; set; }
+
+        public TimeOnly Time { get; set; }
+    }
+}

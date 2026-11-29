@@ -47,5 +47,7 @@ namespace Tabeeb.Domain.Common
         public string InvoiceStatus { get; set; } = string.Empty; // Paid, Pending, Failed
         public string CustomerReference { get; set; } = string.Empty;
         public decimal InvoiceValue { get; set; }
+
+        public byte[] InvoicePDF {  get; set; }
     }
 }

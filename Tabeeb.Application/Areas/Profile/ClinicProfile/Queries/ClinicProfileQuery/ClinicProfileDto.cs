@@ -14,7 +14,7 @@ namespace Tabeeb.Application.Areas.Profile.ClinicProfile.Queries.ClinicProfileQu
 
         public int DoctorCount { get; set; }
 
-        public  int PatientsCount { get; set; }
+        public  int ReservationsCount { get; set; }
 
         public double Evaluation { get; set; }
 

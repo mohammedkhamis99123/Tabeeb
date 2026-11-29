@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Tabeeb.Application.Areas.Profile.ClinicProfile.Queries.ClinicProfileQuery;
 using Tabeeb.Application.Areas.Profile.TabeebProfile.Queries;
 using Tabeeb.Application.Areas.Reservation.Commands;
+using Tabeeb.Application.Areas.Reservation.Commands.CheckPaymentStatus;
 using Tabeeb.Application.Areas.Reservation.Queries.GetAvailableTimes;
 using Tabeeb.Application.Common.Services;
 using Tabeeb.Domain.Common;
@@ -42,9 +43,9 @@ namespace Tabeeb.Areas.Profile
 
 
         [HttpGet("VerifyPayment/{paymentId}")]
-        public async Task<PaymentStatusData> VerifyPayment([FromRoute]string paymentId)
+        public async Task<IActionResult> VerifyPayment([FromRoute] CheckPaymentStatusCommand command)
         {
-            return await paymentGateway.GetPaymentStatusAsync(paymentId);
+            return await sender.Send(command).ToGenericReponse();
         }
     }
 }
