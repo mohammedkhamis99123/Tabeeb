@@ -12,5 +12,7 @@ namespace Tabeeb.Application.Areas.Reservation.Queries.GetReservationsTable
 
         public string Notes {  get; set; }
 
+        public long? MedicalFile {  get; set; }
+
     }
 }

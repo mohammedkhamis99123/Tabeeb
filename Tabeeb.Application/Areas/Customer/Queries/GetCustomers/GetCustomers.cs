@@ -48,7 +48,7 @@ namespace Tabeeb.Application.Areas.Customer.Queries.GetCustomers
 
            Medicalfile = a.ClinicCustomer
                .Where(c => c.ClinicId == currentUserService.ClinicId)
-               .Select(c => c.MedicalFile)
+               .Select(c => c.MedicalFile.Value)
                .FirstOrDefault()
        })
        .OrderData(request.SortBy, request.SortOrder)

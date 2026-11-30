@@ -12,7 +12,7 @@ using Tabeeb.Domain.Entities;
 using Tabeeb.Domain.Enums;
 using Tabeeb.Resources;
 
-namespace Tabeeb.Application.Areas.Reservation.Commands
+namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
 {
 
 
@@ -124,10 +124,26 @@ namespace Tabeeb.Application.Areas.Reservation.Commands
 
             await _context.Reservations.AddAsync(reservation);
 
+           
+
+
+            var customerClinic=_context.ClinicCustomers.FirstOrDefault(a=>a.CustomerId== customerId.Value && a.ClinicId==request.ClinicId);
+
+            if(customerClinic != null)
+            {
+                var customerData = new ClinicCustomer
+                {
+                    ClinicId = request.ClinicId,
+                    CustomerId = customerId.Value,
+                    MedicalFile = null
+
+                };
+
+                _context.ClinicCustomers.Add(customerData);
+
+            }
+
             await _context.SaveChangesAsync();
-
-
-
 
             // 3. Create local payment transaction
             var payment = new PaymentTransaction

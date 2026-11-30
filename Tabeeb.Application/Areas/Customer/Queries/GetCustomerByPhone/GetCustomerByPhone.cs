@@ -42,7 +42,7 @@ namespace Tabeeb.Application.Areas.Customer.Queries.GetCustomerByPhone
 
                 Medicalfile = customer.ClinicCustomer
              .Where(c => c.ClinicId == currentUserService.ClinicId)
-             .Select(c => c.MedicalFile)
+             .Select(c => c.MedicalFile.Value)
              .FirstOrDefault()
             };
         }

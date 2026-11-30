@@ -11,7 +11,7 @@ namespace Tabeeb.Domain.Entities
 
         public int ClinicId {  get; set; }
 
-        public long MedicalFile {  get; set; }
+        public long? MedicalFile {  get; set; }
 
 
         //public int DoctorId { get; set; }   // الدكتور المسؤول عن العميل

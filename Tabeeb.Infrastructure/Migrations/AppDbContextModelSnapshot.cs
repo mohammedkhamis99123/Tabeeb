@@ -432,7 +432,7 @@ namespace Tabeeb.Infrastructure.Migrations
                     b.Property<int?>("DoctorId")
                         .HasColumnType("int");
 
-                    b.Property<long>("MedicalFile")
+                    b.Property<long?>("MedicalFile")
                         .HasColumnType("bigint");
 
                     b.HasKey("ClinicId", "CustomerId");

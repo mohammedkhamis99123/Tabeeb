@@ -40,6 +40,7 @@ namespace Tabeeb.Application.Areas.Reservation.Queries.GetReservationsTable
                                    ReservationId=a.Id,
                                    Date= DateOnly.FromDateTime(a.Date),
                                    Notes=a.Notes,
+                                   MedicalFile=a.Customer.ClinicCustomer.FirstOrDefault(a=>a.ClinicId==currentUserService.ClinicId).MedicalFile,
                                    ScheduleStartTime=a.Doctor.DoctorWorkTimes.Where(a=>a.DayOfWeek==day).FirstOrDefault().StartAt.Value,
                                    ScheduleEndTime = a.Doctor.DoctorWorkTimes.Where(a => a.DayOfWeek == day).FirstOrDefault().EndAt.Value,
 
