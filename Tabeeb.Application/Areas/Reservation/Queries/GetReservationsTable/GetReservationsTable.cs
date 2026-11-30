@@ -8,31 +8,40 @@ using Tabeeb.Application.Common.Services;
 
 namespace Tabeeb.Application.Areas.Reservation.Queries.GetReservationsTable
 {
-    public  class GetReservationsTable:IRequest<List<ReservationDto>>
+    public  class GetReservationsTable:IRequest<List<ReservationTableDto>>
     {
-        public int DoctorId {  get; set; }
+        public int doctorId {  get; set; }
 
-        public DateTime Date {  get; set; }
+        public DateOnly date {  get; set; }
     }
 
     public class GetReservationsTableHandler
         (IAppDbContext appDbContext,
         ICurrentUserService currentUserService)
-        : IRequestHandler<GetReservationsTable, List<ReservationDto>>
+        : IRequestHandler<GetReservationsTable, List<ReservationTableDto>>
     {
-        public async Task<List<ReservationDto>> Handle(GetReservationsTable request, CancellationToken cancellationToken)
+        public async Task<List<ReservationTableDto>> Handle(GetReservationsTable request, CancellationToken cancellationToken)
         {
+            var day = request.date.DayOfWeek;
+
             return await appDbContext.Reservations
-                               .Where(a => a.DoctorID == request.DoctorId
+                               .Where(a => a.DoctorID == request.doctorId
                                && a.ClinicId == currentUserService.ClinicId
-                               && a.Date == request.Date)
-                               .Select(a => new ReservationDto
+                               && DateOnly.FromDateTime(a.Date) == request.date)
+                               .Select(a => new ReservationTableDto
                                {
-                                   CreatorName = a.CustomerFullName,
+                                   CustomerName = a.CustomerFullName,
                                    CustomerAge = a.CustomerAge,
                                    CustomerPhone = a.CustomerPhone,
                                    Status = a.Status,
                                    Amount = a.TotalAfterDiscount,
+                                   StartTime=a.StartAt,
+                                   EndTime=a.EndAt,
+                                   ReservationId=a.Id,
+                                   Date= DateOnly.FromDateTime(a.Date),
+                                   Notes=a.Notes,
+                                   ScheduleStartTime=a.Doctor.DoctorWorkTimes.Where(a=>a.DayOfWeek==day).FirstOrDefault().StartAt.Value,
+                                   ScheduleEndTime = a.Doctor.DoctorWorkTimes.Where(a => a.DayOfWeek == day).FirstOrDefault().EndAt.Value,
 
                                }).ToListAsync();
         }

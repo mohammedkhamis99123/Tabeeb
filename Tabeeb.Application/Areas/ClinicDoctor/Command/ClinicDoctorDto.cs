@@ -34,7 +34,7 @@ namespace Tabeeb.Application.Areas.ClinicDoctor.Command
 
         public decimal? OfferPercent {  get; set; }
 
-
+        public int ReservationsCount { get; set; }
         public List<ClinicDoctorWorktimeDto> worktimeDtos { get; set; }
 
         public bool IsActive {  get; set; }
@@ -43,5 +43,9 @@ namespace Tabeeb.Application.Areas.ClinicDoctor.Command
         public DateTime JoinDate { get; set; }
 
         public int ClinicId {  get; set; }
+
+        public TimeOnly? StartTime {  get; set; }
+
+        public TimeOnly ?EndTime { get; set; }
     }
 }
