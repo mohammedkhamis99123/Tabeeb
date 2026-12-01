@@ -4,19 +4,21 @@ using Microsoft.Extensions.Localization;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Tabeeb.Application.Areas.Reservation.Commands.CheckPaymentStatus;
 using Tabeeb.Application.Common;
 using Tabeeb.Application.Common.Exceptions;
 using Tabeeb.Application.Common.Services;
 using Tabeeb.Domain.Common;
 using Tabeeb.Domain.Entities;
 using Tabeeb.Domain.Enums;
+using Tabeeb.Infrastructure.Services;
 using Tabeeb.Resources;
 
 namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
 {
 
 
-    public class CreateReservationCommand : IRequest<SendPaymentData>
+    public class CreateReservationCommand : IRequest<SendPaymentData?>
     {
       //public PaymentPurpose Purpose { get; set; }
 
@@ -24,7 +26,7 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
 
         public TimeOnly StartAt {  get; set; }
 
-        //public long CustomerId { get; set; }
+        public long CustomerId { get; set; }
 
        
 
@@ -41,6 +43,8 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
         public string Notes { get; set; }
         public int doctorId { get; set; }
 
+        public ReservationSource source { get; set; } = ReservationSource.Web;
+
 
 
 
@@ -53,25 +57,31 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
         private readonly IPaymentGateway _paymentGateway;
         private readonly ICurrentUserService currentUserService;
         private readonly IStringLocalizer<SharedResource> localizer;
+        private readonly IPatientInvoiceGenerator patientInvoiceGenerator;
+        private readonly IEmailSender emailSender;
 
         public CreateReservationCommandHandler(
             IAppDbContext context,
             IPaymentGateway paymentGateway,
             ICurrentUserService currentUserService,
-            IStringLocalizer<SharedResource> localizer)
+            IStringLocalizer<SharedResource> localizer,
+            IPatientInvoiceGenerator patientInvoiceGenerator,
+            IEmailSender emailSender)
         {
             _context = context;
             _paymentGateway = paymentGateway;
             this.currentUserService = currentUserService;
             this.localizer = localizer;
+            this.patientInvoiceGenerator = patientInvoiceGenerator;
+            this.emailSender = emailSender;
         }
 
-        public async Task<SendPaymentData> Handle(
+        public async Task<SendPaymentData?> Handle(
             CreateReservationCommand request,
             CancellationToken cancellationToken)
         {
 
-            var customerId = currentUserService.CustomerId;
+            var customerId = currentUserService.CustomerId ?? request.CustomerId;
 
             var DoctorClinic = await _context.doctorClinics
                 .Include(a => a.Offer)
@@ -101,10 +111,10 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
             var reservation = new Domain.Entities.Reservation
             {
                 ClinicId = request.ClinicId,
-                CustomerId = customerId.Value,
+                CustomerId = customerId,
                 DoctorID = request.doctorId,
                 OfferId = offerPercent <= 0 ? null : DoctorClinic.OfferId,
-                Status = ReservationStatus.PendingPayment,
+                Status = request.source==ReservationSource.Web? ReservationStatus.PendingPayment :ReservationStatus.Confirmed,
                 TotalBeforeDiscount = DoctorClinic.SessionPrice,
                 TotalAfterDiscount = Amount,
                 Type = ReservationType.New,
@@ -115,7 +125,8 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
                 Notes=request.Notes,
                 Date=request.Date,
                 StartAt=request.StartAt,
-                EndAt=request.StartAt.AddMinutes(DoctorClinic.SessionDuration)
+                EndAt=request.StartAt.AddMinutes(DoctorClinic.SessionDuration),
+                Source=request.source
 
                 
 
@@ -127,14 +138,14 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
            
 
 
-            var customerClinic=_context.ClinicCustomers.FirstOrDefault(a=>a.CustomerId== customerId.Value && a.ClinicId==request.ClinicId);
+            var customerClinic=_context.ClinicCustomers.FirstOrDefault(a=>a.CustomerId== customerId && a.ClinicId==request.ClinicId);
 
-            if(customerClinic != null)
+            if(customerClinic == null)
             {
                 var customerData = new ClinicCustomer
                 {
                     ClinicId = request.ClinicId,
-                    CustomerId = customerId.Value,
+                    CustomerId = customerId,
                     MedicalFile = null
 
                 };
@@ -145,60 +156,94 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
 
             await _context.SaveChangesAsync();
 
-            // 3. Create local payment transaction
-            var payment = new PaymentTransaction
+            if (request.source == ReservationSource.Web)
             {
-                Reference = Guid.NewGuid(),
-                Purpose = PaymentPurpose.PatientReservation,
-                Status = PaymentStatus.Pending,
-                Amount = Amount,
-                Currency = "SAR",
-                ClinicId = request.ClinicId,
-                ReservationId = reservation.Id,
-                SubscriptionId = null,
-                Provider = "MyFatoorah"
-            };
 
-            _context.PaymentTransactions.Add(payment);
 
-            await _context.SaveChangesAsync(cancellationToken);
 
-            try
-            {
-                // 4. Prepare Paymob request
-                var dto = new SendPaymentRequestDto
+                // 3. Create local payment transaction
+                var payment = new PaymentTransaction
                 {
-                    CustomerName = Customer.ArName,
-                    CustomerEmail = Customer.Email,
-                    MobileCountryCode = "+966",
-                    CustomerMobile = Customer.PhoneNumber,
-                    InvoiceValue = Amount,
-                    DisplayCurrencyIso = "SAR",
-                    NotificationOption = "LNK",
-                    Language = "AR",
-                    CustomerReference = reservation.Id.ToString(),
-
+                    Reference = Guid.NewGuid(),
+                    Purpose = PaymentPurpose.PatientReservation,
+                    Status = PaymentStatus.Pending,
+                    Amount = Amount,
+                    Currency = "SAR",
+                    ClinicId = request.ClinicId,
+                    ReservationId = reservation.Id,
+                    SubscriptionId = null,
+                    Provider = "MyFatoorah"
                 };
 
-                // 5. Create payment with Paymob
-                var gatewayResult = await _paymentGateway.CreatePaymentLinkAsync(
-                    dto,
-                    cancellationToken);
+                _context.PaymentTransactions.Add(payment);
 
-                payment.ProviderIntentionId = gatewayResult.CustomerReference;
-                payment.CheckoutUrl = gatewayResult.InvoiceURL;
                 await _context.SaveChangesAsync(cancellationToken);
 
-                return gatewayResult;
+                try
+                {
+                    // 4. Prepare Paymob request
+                    var dto = new SendPaymentRequestDto
+                    {
+                        CustomerName = Customer.ArName,
+                        CustomerEmail = Customer.Email,
+                        MobileCountryCode = "+966",
+                        CustomerMobile = Customer.PhoneNumber,
+                        InvoiceValue = Amount,
+                        DisplayCurrencyIso = "SAR",
+                        NotificationOption = "LNK",
+                        Language = "AR",
+                        CustomerReference = reservation.Id.ToString(),
+
+                    };
+
+                    // 5. Create payment with Paymob
+                    var gatewayResult = await _paymentGateway.CreatePaymentLinkAsync(
+                        dto,
+                        cancellationToken);
+
+                    payment.ProviderIntentionId = gatewayResult.CustomerReference;
+                    payment.CheckoutUrl = gatewayResult.InvoiceURL;
+                    await _context.SaveChangesAsync(cancellationToken);
+
+                    return gatewayResult;
+                }
+                catch
+                {
+                    // 7. Mark payment as failed if initiation fails
+                    payment.Status = PaymentStatus.Failed;
+
+                    await _context.SaveChangesAsync(cancellationToken);
+
+                    throw;
+                }
             }
-            catch
+            else
             {
-                // 7. Mark payment as failed if initiation fails
-                payment.Status = PaymentStatus.Failed;
+                var dto = new ReservationDto
+                {
+                    ClinicName = reservation.Clinics?.ArName ?? string.Empty,
+                    CustomerAge = reservation.CustomerAge,
+                    CustomerName = reservation.CustomerFullName,
+                    CreatorName = reservation.Customer?.ArName ?? string.Empty,
+                    DoctorName = reservation.Doctor?.ArName ?? string.Empty,
+                    CustomerPhone = reservation.CustomerPhone,
+                    Date = DateOnly.FromDateTime(reservation.Date),
+                    Time = reservation.StartAt,
+                    ReservationId = reservation.Id,
+                    Amount = reservation.TotalBeforeDiscount,
+                    DicountAmount = reservation.TotalBeforeDiscount - reservation.TotalAfterDiscount,
+                    PaidAmount = reservation.TotalAfterDiscount,
+                    RemainAmount = 0,
+                    Type = TransactionType.Payment
+                };
 
-                await _context.SaveChangesAsync(cancellationToken);
+                var invoiceBytes = patientInvoiceGenerator.GeneratePatientInvoice(dto);
 
-                throw;
+                await emailSender.SendEmail(Customer.Email, "فاتورة الحجز", invoiceBytes);
+
+                return null;
+
+                
             }
         }
     }

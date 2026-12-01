@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Tabeeb.Application.Areas.Customer.Commands.AddCustomerCommand;
 using Tabeeb.Application.Areas.Customer.Commands.UpdateCustomerCommand;
+using Tabeeb.Application.Areas.Customer.Queries.DropdownCustomer;
 using Tabeeb.Application.Areas.Customer.Queries.GetCustomer;
 using Tabeeb.Application.Areas.Customer.Queries.GetCustomerByPhone;
 using Tabeeb.Application.Areas.Customer.Queries.GetCustomers;
@@ -13,6 +14,7 @@ using Tabeeb.Application.Areas.Employee.Queries.GetEmployee;
 using Tabeeb.Application.Areas.Employee.Queries.GetEmployees;
 using Tabeeb.Attributes;
 using Tabeeb.Extensions;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace Tabeeb.Areas.Customer
 {
@@ -27,6 +29,14 @@ namespace Tabeeb.Areas.Customer
         public async Task<IActionResult> Paginate([FromQuery] GetCustomers Query)
         {
             return await sender.Send(Query).ToGenericReponse();
+        }
+
+        [HttpGet("Dropdown")]
+        [HasPermission(Domain.Enums.Permission.ViewCustomer)]
+
+        public async Task<IActionResult> Dropdown()
+        {
+            return await sender.Send(new DropdownCustomer()).ToGenericReponse();
         }
 
 

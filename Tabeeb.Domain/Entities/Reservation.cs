@@ -64,7 +64,7 @@ namespace Tabeeb.Domain.Entities
        
         public decimal TotalAfterDiscount { get; set; }
 
-
+        public ReservationSource Source { get; set; }
 
 
         public virtual ICollection<PaymentTransaction> PaymentTransactions { get; set; } = new List<PaymentTransaction>();

@@ -1343,6 +1343,9 @@ namespace Tabeeb.Infrastructure.Migrations
                     b.Property<string>("PaymentIntentId")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Source")
+                        .HasColumnType("int");
+
                     b.Property<TimeOnly>("StartAt")
                         .HasColumnType("time");
 
