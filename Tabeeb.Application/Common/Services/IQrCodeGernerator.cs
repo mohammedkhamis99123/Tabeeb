@@ -8,6 +8,8 @@ namespace Tabeeb.Application.Common.Services
     public interface IQrCodeGernerator
     {
        Task<byte[]> GetSubscriptionInvoiceQrCode(string InvoiceNumber);
-    
+
+        Task<byte[]> GetReservationInvoiceQrCode(string InvoiceNumber);
+
     }
 }

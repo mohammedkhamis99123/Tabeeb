@@ -13,6 +13,7 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CheckPaymentStatus
 
         public int CustomerAge {  get; set; }
 
+        public string? ClinicLogo {  get; set; }
         public string CustomerPhone {  get; set; }
 
         public string DoctorName {  get; set; }
@@ -38,5 +39,8 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CheckPaymentStatus
         public TimeOnly StartTime {  get; set; }
 
         public TimeOnly EndTime { get; set; }
+
+        public byte[] QrCode {  get; set; }
+
     }
 }

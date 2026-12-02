@@ -4,6 +4,7 @@ using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 using Tabeeb.Application.Areas.Reservation.Commands.CheckPaymentStatus;
 using Tabeeb.Application.Common.Services;
+using Tabeeb.Domain.Entities;
 
 namespace Tabeeb.Infrastructure.Services;
 
@@ -86,7 +87,7 @@ public class PatientInvoiceGenerator(IWebHostEnvironment webHostEnvironment) : I
             });
 
             // القسم الأيسر: بيانات الفاتورة والموعد
-            row.RelativeItem(1).AlignLeft().Column(column =>
+            row.RelativeItem(1).AlignCenter().Column(column =>
             {
                 column.Item().Text("فاتورة مريض")
                     .FontSize(20)
@@ -105,6 +106,14 @@ public class PatientInvoiceGenerator(IWebHostEnvironment webHostEnvironment) : I
                     .FontSize(10)
                     .FontColor("#475569");
             });
+
+            // القسم الأيسر: بيانات الفاتورة والموعد
+            row.RelativeItem(1).AlignLeft().Column(column =>
+            {
+                column.Item().PaddingTop(8).Width(75).Height(75).Image(reservation.QrCode);
+
+            });
+
         });
     }
     #endregion

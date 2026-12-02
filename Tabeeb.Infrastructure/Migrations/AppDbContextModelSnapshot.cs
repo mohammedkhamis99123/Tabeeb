@@ -1045,10 +1045,10 @@ namespace Tabeeb.Infrastructure.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
                     b.Property<decimal?>("BMI")
-                        .HasColumnType("decimal(5,5)");
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<decimal?>("BloodSugar")
-                        .HasColumnType("decimal(5,5)");
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<DateTime?>("CreatedAt")
                         .HasColumnType("datetime2");
@@ -1062,8 +1062,8 @@ namespace Tabeeb.Infrastructure.Migrations
                     b.Property<string>("DeletedBy")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<byte?>("DiastolicBP")
-                        .HasColumnType("tinyint");
+                    b.Property<decimal?>("DiastolicBP")
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<int?>("HeartRate")
                         .HasColumnType("int");
@@ -1080,11 +1080,11 @@ namespace Tabeeb.Infrastructure.Migrations
                     b.Property<long>("ReservationId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte?>("SystolicBP")
-                        .HasColumnType("tinyint");
+                    b.Property<decimal?>("SystolicBP")
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<decimal?>("Temperature")
-                        .HasColumnType("decimal(2,2)");
+                        .HasColumnType("decimal(4,2)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");

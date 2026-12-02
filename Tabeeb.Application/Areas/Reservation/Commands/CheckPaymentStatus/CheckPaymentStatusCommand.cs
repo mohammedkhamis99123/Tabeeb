@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Localization;
+using QRCoder;
 using Tabeeb.Application.Common.Exceptions;
 using Tabeeb.Application.Common.Services;
 using Tabeeb.Domain.Common;
@@ -18,7 +19,8 @@ public class CheckPaymentStatusCommandHandler(
     IAppDbContext appDbContext,
     IPaymentGateway paymentGateway,
     IPatientInvoiceGenerator patientInvoiceGenerator,
-    IStringLocalizer<SharedResource> localizer)
+    IStringLocalizer<SharedResource> localizer,
+    IQrCodeGernerator qrCodeGernerator)
     : IRequestHandler<CheckPaymentStatusCommand, PaymentStatusData>
 {
     public async Task<PaymentStatusData> Handle(CheckPaymentStatusCommand request, CancellationToken cancellationToken)
@@ -61,7 +63,9 @@ public class CheckPaymentStatusCommandHandler(
                 DicountAmount = reservation.TotalBeforeDiscount - reservation.TotalAfterDiscount,
                 PaidAmount = reservation.TotalAfterDiscount,
                 RemainAmount = 0,
-                Type = TransactionType.Payment
+                Type = TransactionType.Payment,
+                QrCode = await qrCodeGernerator.GetReservationInvoiceQrCode(reservation.Id.ToString())
+
             };
 
             var invoiceBytes = patientInvoiceGenerator.GeneratePatientInvoice(dto);

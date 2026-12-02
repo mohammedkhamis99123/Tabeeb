@@ -35,7 +35,7 @@ namespace Tabeeb.Application.Areas.Reservation.Queries.GetReservationsDoctors
                                          DoctorId=a.DoctorId,
                                          StartTime=a.Doctor.DoctorWorkTimes.Where(a=>a.DayOfWeek==day).FirstOrDefault().StartAt,
                                          EndTime = a.Doctor.DoctorWorkTimes.Where(a => a.DayOfWeek == day).FirstOrDefault().EndAt,
-                                         ReservationsCount=a.Doctor.Reservations.Where(a=>a.Status!=Domain.Enums.ReservationStatus.PaymentFailed && a.Status!=Domain.Enums.ReservationStatus.PendingPayment).Count()
+                                         ReservationsCount=a.Doctor.Reservations.Where(a=>a.Status!=Domain.Enums.ReservationStatus.PaymentFailed && a.Status!=Domain.Enums.ReservationStatus.PendingPayment && DateOnly.FromDateTime(a.Date)==DateOnly.FromDateTime(DateTime.Now)).Count()
 
 
                                      }).ToListAsync();

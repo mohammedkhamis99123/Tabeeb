@@ -26,6 +26,8 @@ namespace Tabeeb.Application.Areas.Reservation.Queries.GetReservationsTable
             var day = request.date.DayOfWeek;
 
             var reservations= await appDbContext.Reservations
+                                 .Include(a=>a.PatientVital)
+                                 .IgnoreQueryFilters()
                                .Where(a => a.DoctorID == request.doctorId
                                && a.ClinicId == currentUserService.ClinicId
                                && DateOnly.FromDateTime(a.Date) == request.date)
@@ -40,13 +42,17 @@ namespace Tabeeb.Application.Areas.Reservation.Queries.GetReservationsTable
                                    StartTime = a.StartAt,
                                    EndTime = a.EndAt,
                                    ReservationId = a.Id,
+                                   doctorId=a.DoctorID,
                                    Date = DateOnly.FromDateTime(a.Date),
                                    Notes = a.Notes,
+                                   PatientVitalId=a.PatientVital==null ?null :a.PatientVital.Id,
                                    MedicalFile = a.Customer.ClinicCustomer.FirstOrDefault(a => a.ClinicId == currentUserService.ClinicId).MedicalFile,
 
                                }).ToListAsync();
 
-            var doctorworkTime = appDbContext.DoctorWorkTimes.Where(a => a.DoctorID == request.doctorId
+            var doctorworkTime = appDbContext.DoctorWorkTimes
+                .Include(a=>a.Doctor)
+                .Where(a => a.DoctorID == request.doctorId
                                && a.ClinicId == currentUserService.ClinicId);
 
 
@@ -60,7 +66,9 @@ namespace Tabeeb.Application.Areas.Reservation.Queries.GetReservationsTable
                     : doctorworkTime.Where(a => a.DayOfWeek == day).FirstOrDefault()?.StartAt,
 
                     ScheduleEndTime = doctorworkTime.Where(a => a.DayOfWeek == day).FirstOrDefault() is null? null
-                    : doctorworkTime.Where(a => a.DayOfWeek == day).FirstOrDefault()?.EndAt
+                    : doctorworkTime.Where(a => a.DayOfWeek == day).FirstOrDefault()?.EndAt,
+
+
 
 
                 },

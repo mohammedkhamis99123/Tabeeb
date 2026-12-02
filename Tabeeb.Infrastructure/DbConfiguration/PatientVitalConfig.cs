@@ -13,13 +13,13 @@ namespace Tabeeb.Infrastructure.DbConfiguration
             modelBuilder.Entity<PatientVital>(opt =>
             {
                 opt.ToTable("PatientVital");
-                opt.Property(a => a.BloodSugar).HasColumnType("decimal(5,5)");
-                opt.Property(a => a.BMI).HasColumnType("decimal(5,5)");
+                opt.Property(a => a.BloodSugar).HasColumnType("decimal(5,2)");
+                opt.Property(a => a.BMI).HasColumnType("decimal(5,2)");
                 opt.Property(a => a.Weight).HasColumnType("tinyint");
                 opt.Property(a => a.Height).HasColumnType("tinyint");
-                opt.Property(a => a.Temperature).HasColumnType("decimal(2,2)");
-                opt.Property(a => a.SystolicBP).HasColumnType("tinyint");
-                opt.Property(a => a.DiastolicBP).HasColumnType("tinyint");
+                opt.Property(a => a.Temperature).HasColumnType("decimal(4,2)");
+                opt.Property(a => a.SystolicBP).HasColumnType("decimal(5,2)");
+                opt.Property(a => a.DiastolicBP).HasColumnType("decimal(5,2)");
                 opt.Property(a => a.OxygenSaturation).HasColumnType("int");
                 opt.Property(a => a.HeartRate).HasColumnType("int");
 

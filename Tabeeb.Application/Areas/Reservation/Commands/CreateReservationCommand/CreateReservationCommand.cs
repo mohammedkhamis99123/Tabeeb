@@ -26,7 +26,7 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
 
         public TimeOnly StartAt {  get; set; }
 
-        public long CustomerId { get; set; }
+        public long? CustomerId { get; set; }
 
        
 
@@ -59,6 +59,7 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
         private readonly IStringLocalizer<SharedResource> localizer;
         private readonly IPatientInvoiceGenerator patientInvoiceGenerator;
         private readonly IEmailSender emailSender;
+        private readonly IQrCodeGernerator qrCodeGernerator;
 
         public CreateReservationCommandHandler(
             IAppDbContext context,
@@ -66,7 +67,8 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
             ICurrentUserService currentUserService,
             IStringLocalizer<SharedResource> localizer,
             IPatientInvoiceGenerator patientInvoiceGenerator,
-            IEmailSender emailSender)
+            IEmailSender emailSender,
+            IQrCodeGernerator qrCodeGernerator)
         {
             _context = context;
             _paymentGateway = paymentGateway;
@@ -74,6 +76,7 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
             this.localizer = localizer;
             this.patientInvoiceGenerator = patientInvoiceGenerator;
             this.emailSender = emailSender;
+            this.qrCodeGernerator = qrCodeGernerator;
         }
 
         public async Task<SendPaymentData?> Handle(
@@ -234,7 +237,8 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
                     DicountAmount = reservation.TotalBeforeDiscount - reservation.TotalAfterDiscount,
                     PaidAmount = reservation.TotalAfterDiscount,
                     RemainAmount = 0,
-                    Type = TransactionType.Payment
+                    Type = TransactionType.Payment,
+                    QrCode=await qrCodeGernerator.GetReservationInvoiceQrCode(reservation.Id.ToString())
                 };
 
                 var invoiceBytes = patientInvoiceGenerator.GeneratePatientInvoice(dto);

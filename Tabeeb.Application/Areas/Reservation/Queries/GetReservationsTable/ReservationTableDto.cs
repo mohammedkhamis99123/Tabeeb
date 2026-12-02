@@ -16,6 +16,8 @@ namespace Tabeeb.Application.Areas.Reservation.Queries.GetReservationsTable
     public class ReservationInfoDto
     {
     
+        public long? PatientVitalId { get; set; }
+        public int doctorId { get; set; }
 
         public string Notes { get; set; }
 

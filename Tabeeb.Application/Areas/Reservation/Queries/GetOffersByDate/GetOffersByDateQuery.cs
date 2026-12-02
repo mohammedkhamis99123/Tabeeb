@@ -25,6 +25,9 @@ public class GetOffersByDateQueryHandler(IAppDbContext appDbContext)
         var endExclusive = startDate.AddDays(length);
         var lastDayInclusive = endExclusive.AddDays(-1);
 
+        var basePrice = appDbContext.doctorClinics.Where(x => x.DoctorId == request.DoctorId
+                     && x.ClinicId == request.ClinicId)
+                      .FirstOrDefault().SessionPrice;
         // جلب بيانات العلاقة والباقة/العرض النشط المتقاطع مع الفترة
         var doctorClinicOffers = await appDbContext.doctorClinics
             .AsNoTracking()
@@ -37,7 +40,7 @@ public class GetOffersByDateQueryHandler(IAppDbContext appDbContext)
             .Select(x => new
             {
                 OriginalPrice=x.SessionPrice,
-                FinalPrice = x.SessionPrice - (x.SessionPrice * x.Offer.Percentage),
+                FinalPrice = x.SessionPrice - (x.SessionPrice * x.Offer.Percentage*100),
                 OfferStart = DateOnly.FromDateTime(x.Offer!.StartAt),
                 OfferEnd = DateOnly.FromDateTime(x.Offer!.EndAt)
             })
@@ -76,7 +79,7 @@ public class GetOffersByDateQueryHandler(IAppDbContext appDbContext)
             }
             else
             {
-                var basePrice = activeOffer?.OriginalPrice ?? 0m;
+                
                 result.Add(new DailyOfferDto(
                     Date: currentDate.ToString("yyyy-MM-dd"),
                     OriginalPrice: basePrice,

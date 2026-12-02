@@ -61,6 +61,7 @@ namespace Tabeeb.Application.Areas.Profile.ClinicProfile.Queries.ClinicProfileQu
                 StreetArName = data.StreetArName,
                 StreetEnName = data.StreetEnName,
                 WhatsappNumber = data.WhatsappNumber,
+                ActivateOnlineBooking = data.ActivateOnlineBooking,
                 LogoPath = data.Images.Where(a => a.ImageType == Domain.Enums.ImageType.Logo).Select(a => a.ImagePath).FirstOrDefault(),
                 invoiceLogoPath = data.Images.Where(a => a.ImageType == Domain.Enums.ImageType.invoiceLogo).Select(a => a.ImagePath).FirstOrDefault(),
                 CityArName = data.City.ArName,

@@ -72,5 +72,7 @@ namespace Tabeeb.Application.Areas.Clinic.Queries
         public string bannerPath {  get; set; }
 
         public string invoiceLogoPath {  get; set; }
+
+        public bool ActivateOnlineBooking {  get; set; }
     }
 }

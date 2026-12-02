@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Tabeeb.Application.Areas.Offer.Queries.GetOffers;
+using Tabeeb.Application.Areas.Reservation.Queries.GetInvoiceQuery;
 using Tabeeb.Application.Areas.Reservation.Queries.GetReservationsDoctors;
 using Tabeeb.Application.Areas.Reservation.Queries.GetReservationsTable;
 using Tabeeb.Attributes;
@@ -24,6 +25,12 @@ namespace Tabeeb.Areas.Reservation
         public async Task<IActionResult> GetReservationsTable([FromBody]GetReservationsTable getReservationsTable)
         {
             return await sender.Send(getReservationsTable).ToGenericReponse();
+        }
+
+        [HttpGet("GetInvoice/{Id}")]
+        public async Task<IActionResult> GetInvoice([FromRoute] GetInvoiceQuery Query)
+        {
+            return await sender.Send(Query).ToGenericReponse();
         }
 
 
