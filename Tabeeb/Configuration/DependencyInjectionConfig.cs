@@ -23,6 +23,7 @@ namespace Tabeeb.Configuration
             services.AddScoped<IPatientInvoiceGenerator, PatientInvoiceGenerator>();
             services.AddScoped<IQrCodeGernerator, QrCodeGenerator>();
             services.AddHttpClient<IPaymentGateway, PaymentGateway>();
+            services.AddScoped<IPrescriptionPdfGenerator, PrescriptionPdfGenerator>();
             services.AddHttpContextAccessor();
         }
     }

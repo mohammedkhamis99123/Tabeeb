@@ -57,5 +57,7 @@ namespace Tabeeb.Application.Areas.Reservation.Queries.GetReservationsTable
         public TimeOnly StartTime { get; set; }
 
         public TimeOnly EndTime { get; set; }
+
+        public long? PrescriptionId {  get; set; }
     }
 }

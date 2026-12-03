@@ -11,7 +11,7 @@ namespace Tabeeb.Domain.Entities
 
         public long ReservationId {  get; set; }
 
-        public Reservation Reservation { get; set; } = new();
+        public Reservation Reservation { get; set; }
 
         public string Diagnosis { get; set; } = null!;
 

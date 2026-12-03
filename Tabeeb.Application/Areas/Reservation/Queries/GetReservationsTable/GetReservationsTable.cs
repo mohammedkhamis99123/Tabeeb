@@ -44,6 +44,7 @@ namespace Tabeeb.Application.Areas.Reservation.Queries.GetReservationsTable
                                    ReservationId = a.Id,
                                    doctorId=a.DoctorID,
                                    Date = DateOnly.FromDateTime(a.Date),
+                                   PrescriptionId=a.Prescription==null ? null : a.Prescription.Id,
                                    Notes = a.Notes,
                                    PatientVitalId=a.PatientVital==null ?null :a.PatientVital.Id,
                                    MedicalFile = a.Customer.ClinicCustomer.FirstOrDefault(a => a.ClinicId == currentUserService.ClinicId).MedicalFile,

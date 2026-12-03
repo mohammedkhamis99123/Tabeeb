@@ -53,6 +53,9 @@ namespace Tabeeb.Application.Common.Services
 
         DbSet<Offer> Offers { get; set; }
 
+        DbSet<Medicine> Medicines { get; set; }
+
+
         DbSet<SubscriptionInvoices> SubscriptionInvoices { get; set; }
 
         DbSet<PaymentTransaction> PaymentTransactions { get; set; }

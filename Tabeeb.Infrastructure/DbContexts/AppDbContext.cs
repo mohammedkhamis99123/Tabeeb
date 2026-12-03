@@ -77,6 +77,7 @@ namespace Tabeeb.Infrastructure.DbContexts
         public DbSet<Customer> Customers {get;set;}
         public DbSet<Employee> Employees {get;set;}
         public DbSet<City> Cities {get;set;}
+        public DbSet<Medicine> Medicines { get; set; }
         public DbSet<Country> Countries {get;set;}
         public DbSet<Specialization> Specializations {get;set;}
         public DbSet<ClinicCustomer> ClinicCustomers {get;set;}

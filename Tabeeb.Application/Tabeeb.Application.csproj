@@ -35,6 +35,7 @@
   <ItemGroup>
     <Folder Include="Areas\Doctor\Commands\" />
     <Folder Include="Areas\Doctor\Queries\GetDoctor\" />
+    <Folder Include="Areas\Prescriptions\Queries\" />
     <Folder Include="Areas\Reservation\Commands\CreateOfflineReservationCommand\" />
   </ItemGroup>
 
