@@ -16,7 +16,7 @@ namespace Tabeeb.Domain.Entities
 
         public decimal Amount { get; set; }
 
-        public string Currency { get; set; } = "EGP";
+        public string Currency { get; set; } = "SAR";
 
         // Clinic
         public int ClinicId { get; set; }
@@ -31,17 +31,18 @@ namespace Tabeeb.Domain.Entities
         public Reservation? Reservation { get; set; }
 
         // Paymob
-        public string Provider { get; set; } = "Paymob";
+        public TransactionProvider Provider { get; set; }
 
-        public string? ProviderOrderId { get; set; }
+        public string? InvoiceId { get; set; }
 
-        public string? ProviderIntentionId { get; set; }
+        public string? InvoiceStatus { get; set; }
 
-        public string? ProviderTransactionId { get; set; }
+        //public string? ProviderTransactionId { get; set; }
 
         public string? CheckoutUrl { get; set; }
 
-        public string? FailureReason { get; set; }
+        //public string? FailureReason { get; set; }
+
 
         public DateTime? PaidAt { get; set; }
     }

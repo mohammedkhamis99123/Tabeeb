@@ -5,6 +5,7 @@ using QRCoder;
 using Tabeeb.Application.Common.Exceptions;
 using Tabeeb.Application.Common.Services;
 using Tabeeb.Domain.Common;
+using Tabeeb.Domain.Enums;
 using Tabeeb.Infrastructure.Services;
 using Tabeeb.Resources;
 
@@ -68,6 +69,18 @@ public class CheckPaymentStatusCommandHandler(
 
             };
 
+            var reservationData = long.Parse(status.CustomerReference);
+            var transaction = appDbContext.PaymentTransactions.FirstOrDefault(a => a.ReservationId == reservationData);
+
+            if (transaction is null)
+                throw new ItemNotFoundException(localizer["NotFound"]);
+
+            transaction.InvoiceId = status.InvoiceId.ToString();
+            transaction.InvoiceStatus = status.InvoiceStatus.ToString();
+            transaction.PaidAt = DateTime.UtcNow;
+            transaction.Status = PaymentStatus.Paid;
+
+            await appDbContext.SaveChangesAsync();
             var invoiceBytes = patientInvoiceGenerator.GeneratePatientInvoice(dto);
 
             return new PaymentStatusData
@@ -78,13 +91,32 @@ public class CheckPaymentStatusCommandHandler(
                 InvoicePDF = invoiceBytes
             };
         }
-
-        return new PaymentStatusData
+        else
         {
-            CustomerReference = status.CustomerReference,
-            InvoiceId = status.InvoiceId,
-            InvoiceStatus = status.InvoiceStatus,
-            InvoicePDF = null
-        };
+
+            var reservationData = long.Parse(status.CustomerReference);
+            var transaction = appDbContext.PaymentTransactions.FirstOrDefault(a => a.ReservationId == reservationData);
+
+            if (transaction is null)
+                throw new ItemNotFoundException(localizer["NotFound"]);
+
+            
+            transaction.InvoiceStatus = status.InvoiceStatus.ToString();
+            transaction.PaidAt = null;
+            transaction.Status = PaymentStatus.Failed;
+
+            await appDbContext.SaveChangesAsync();
+
+
+
+            return new PaymentStatusData
+            {
+                CustomerReference = status.CustomerReference,
+                InvoiceId = status.InvoiceId,
+                InvoiceStatus = status.InvoiceStatus,
+                InvoicePDF = null
+            };
+
+        }
     }
 }

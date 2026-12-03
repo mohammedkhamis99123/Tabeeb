@@ -40,7 +40,7 @@ public class GetOffersByDateQueryHandler(IAppDbContext appDbContext)
             .Select(x => new
             {
                 OriginalPrice=x.SessionPrice,
-                FinalPrice = x.SessionPrice - (x.SessionPrice * x.Offer.Percentage*100),
+                FinalPrice = x.SessionPrice - (x.SessionPrice * x.Offer.Percentage),
                 OfferStart = DateOnly.FromDateTime(x.Offer!.StartAt),
                 OfferEnd = DateOnly.FromDateTime(x.Offer!.EndAt)
             })

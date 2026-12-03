@@ -114,7 +114,7 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
             var reservation = new Domain.Entities.Reservation
             {
                 ClinicId = request.ClinicId,
-                CustomerId = customerId,
+                CustomerId = customerId.Value,
                 DoctorID = request.doctorId,
                 OfferId = offerPercent <= 0 ? null : DoctorClinic.OfferId,
                 Status = request.source==ReservationSource.Web? ReservationStatus.PendingPayment :ReservationStatus.Confirmed,
@@ -148,7 +148,7 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
                 var customerData = new ClinicCustomer
                 {
                     ClinicId = request.ClinicId,
-                    CustomerId = customerId,
+                    CustomerId = customerId.Value,
                     MedicalFile = null
 
                 };
@@ -175,7 +175,9 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
                     ClinicId = request.ClinicId,
                     ReservationId = reservation.Id,
                     SubscriptionId = null,
-                    Provider = "MyFatoorah"
+                    Provider = TransactionProvider.MyFatoorah,
+                    
+
                 };
 
                 _context.PaymentTransactions.Add(payment);
@@ -204,7 +206,6 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
                         dto,
                         cancellationToken);
 
-                    payment.ProviderIntentionId = gatewayResult.CustomerReference;
                     payment.CheckoutUrl = gatewayResult.InvoiceURL;
                     await _context.SaveChangesAsync(cancellationToken);
 
@@ -240,6 +241,24 @@ namespace Tabeeb.Application.Areas.Reservation.Commands.CreateReservationCommand
                     Type = TransactionType.Payment,
                     QrCode=await qrCodeGernerator.GetReservationInvoiceQrCode(reservation.Id.ToString())
                 };
+
+                // 3. Create local payment transaction
+                var payment = new PaymentTransaction
+                {
+                    Reference = Guid.NewGuid(),
+                    Purpose = PaymentPurpose.PatientReservation,
+                    Status = PaymentStatus.Paid,
+                    Amount = Amount,
+                    Currency = "SAR",
+                    ClinicId = request.ClinicId,
+                    ReservationId = reservation.Id,
+                    SubscriptionId = null,
+                    Provider = TransactionProvider.Clinic
+                };
+
+                _context.PaymentTransactions.Add(payment);
+
+                await _context.SaveChangesAsync(cancellationToken);
 
                 var invoiceBytes = patientInvoiceGenerator.GeneratePatientInvoice(dto);
 

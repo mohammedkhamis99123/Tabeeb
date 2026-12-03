@@ -1148,24 +1148,17 @@ namespace Tabeeb.Infrastructure.Migrations
                     b.Property<string>("DeleterId")
                         .HasColumnType("nvarchar(450)");
 
-                    b.Property<string>("FailureReason")
+                    b.Property<string>("InvoiceId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("InvoiceStatus")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime?>("PaidAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Provider")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ProviderIntentionId")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ProviderOrderId")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("ProviderTransactionId")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("Provider")
+                        .HasColumnType("int");
 
                     b.Property<byte>("Purpose")
                         .HasColumnType("tinyint");
