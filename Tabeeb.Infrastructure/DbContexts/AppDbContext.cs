@@ -65,6 +65,9 @@ namespace Tabeeb.Infrastructure.DbContexts
             builder.Entity<Prescription>().HasQueryFilter(a => a.DeletedAt == null);
             builder.Entity<SubscriptionPackage>().HasQueryFilter(a => a.DeletedAt == null);
             builder.Entity<Evaluation>().HasQueryFilter(a => a.DeletedAt == null);
+            builder.Entity<Medicine>().HasQueryFilter(a => a.DeletedAt == null);
+
+
 
 
         }

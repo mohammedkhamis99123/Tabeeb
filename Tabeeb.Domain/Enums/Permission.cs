@@ -54,6 +54,12 @@ namespace Tabeeb.Domain.Enums
         RenewSubscription,
         ShowSubscriptionInvoice,
         ShowSubscriptionHistory,
+        AddPrescription,
+        UpdatePrescription,
+        ViewPrescription,
+        AddPatientVital,
+        ViewPatientVital
+
       
 
 
