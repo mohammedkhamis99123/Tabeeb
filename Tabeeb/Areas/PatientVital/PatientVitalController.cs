@@ -14,12 +14,16 @@ namespace Tabeeb.Areas.PatientVital
     public class PatientVitalController(ISender sender) : ControllerBase
     {
         [HttpPost]
+        [HasPermission(Domain.Enums.Permission.AddPatientVital)]
+
         public async Task<IActionResult> Create(CreatePatientVitalCommand command)
         {
             return await sender.Send(command).ToGenericReponse();
         }
 
         [HttpGet("{Id}")]
+        [HasPermission(Domain.Enums.Permission.ViewPatientVital)]
+
         public async Task<IActionResult> GetVital([FromRoute] GetPatientVitalQuery Query)
         {
             return await sender.Send(Query).ToGenericReponse();

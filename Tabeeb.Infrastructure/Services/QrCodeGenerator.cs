@@ -26,8 +26,7 @@ namespace Tabeeb.Infrastructure.Services
 
             // رابط الـ Web App الخاص بك (سواء كان على الـ Localhost أو السيرفر الحقيقي)
             // هذا الرابط سيفتح صفحة ويب بتصميم الفاتورة الاحترافي مباشرة للعميل
-            string invoiceUrl = $"https://yourdomain.com/invoices/view/{InvoiceNumber}";
-
+            string invoiceUrl = $"{options.Value.BaseUrl}/Profile/SubscriptionInvoiceViewer/{InvoiceNumber}";
             using var qrGenerator = new QRCodeGenerator();
             var qrData = qrGenerator.CreateQrCode(invoiceUrl, QRCodeGenerator.ECCLevel.Q);
             var qrCode = new PngByteQRCode(qrData);
