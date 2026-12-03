@@ -34,5 +34,7 @@ namespace Tabeeb.Application.Areas.Auth.Commands.LoginCommand.LoginCommand
 
         public List<ClinicDto>? Clinics { get; set; } = new List<ClinicDto>();
 
+        public string CurrentUserName { get; set; }
+
     }
 }

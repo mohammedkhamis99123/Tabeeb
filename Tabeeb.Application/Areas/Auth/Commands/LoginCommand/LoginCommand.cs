@@ -122,6 +122,7 @@ namespace Tabeeb.Application.Areas.Auth.Commands.LoginCommand
                 ClinicID = clinicId,
                 Permissions = permissions,
                 Roles = roleNames.ToArray(),
+                CurrentUserName=user.EnName
 
                
             };
