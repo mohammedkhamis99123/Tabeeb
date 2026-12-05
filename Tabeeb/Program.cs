@@ -61,7 +61,7 @@ using (var scope = app.Services.CreateScope())
 //{
 //    app.MapOpenApi();
 //}
-app.UseCors("AllowAll");
+app.UseCors("AllowFront");
 
 app.ConfigureLocalization();
 app.UseSerilogConfiguration();
